@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inmobiliaria Costa Rica</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Header -->
+  <header class="bg-blue-900 text-white p-5 flex justify-between items-center">
+    <div>
+      <h1 class="text-3xl font-bold">Bienes Raíces MB</h1>
+      <p class="text-sm">Compra, venta y alquiler de propiedades</p>
+    </div>
+    <a href="https://wa.me/50689264739" target="_blank" class="bg-green-500 px-4 py-2 rounded-lg font-bold">WhatsApp</a>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-cover bg-center h-80 flex items-center justify-center text-white" style="background-image: url('https://images.unsplash.com/photo-1560185007-c5ca9d2c014d');">
+    <div class="bg-black bg-opacity-50 p-6 rounded-2xl text-center">
+      <h2 class="text-3xl font-bold">Encuentra tu propiedad ideal</h2>
+      <p>Casas, apartamentos y terrenos en Costa Rica</p>
+    </div>
+  </section>
+
+  <!-- Buscador -->
+  <section class="p-6 bg-white shadow-md">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-4">
+      <input id="ciudad" type="text" placeholder="Ciudad" class="p-2 border rounded">
+      <input id="min" type="number" placeholder="Precio mínimo" class="p-2 border rounded">
+      <input id="max" type="number" placeholder="Precio máximo" class="p-2 border rounded">
+      <button onclick="filtrar()" class="bg-blue-600 text-white rounded p-2">Buscar</button>
+    </div>
+  </section>
+
+  <!-- Propiedades -->
+  <section class="p-6">
+    <h2 class="text-2xl font-bold mb-4">Propiedades Disponibles</h2>
+
+    <div id="propiedades" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="bg-blue-900 text-white p-6 mt-6">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-2xl font-bold mb-4">Contáctanos</h2>
+      <form action="https://formsubmit.co/contacto.mb.bienesraices@gmail.com" method="POST" class="grid grid-cols-1 gap-4">
+        <input type="text" name="nombre" placeholder="Nombre" class="p-2 rounded text-black" required>
+        <input type="email" name="correo" placeholder="Correo" class="p-2 rounded text-black" required>
+        <textarea name="mensaje" placeholder="Mensaje" class="p-2 rounded text-black" required></textarea>
+        <button class="bg-white text-blue-900 font-bold p-2 rounded">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white text-center p-4">
+    <p>© 2026 Bienes Raíces MB | Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    const propiedadesData = [
+      {
+        titulo: "Casa en Limón",
+        precio: 120000,
+        ciudad: "Limon",
+        img: "https://images.unsplash.com/photo-1570129477492-45c003edd2be"
+      },
+      {
+        titulo: "Apartamento en San José",
+        precio: 95000,
+        ciudad: "San Jose",
+        img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2"
+      },
+      {
+        titulo: "Terreno en Guanacaste",
+        precio: 60000,
+        ciudad: "Guanacaste",
+        img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470"
+      }
+    ];
+
+    function mostrar(propiedades) {
+      const contenedor = document.getElementById("propiedades");
+      contenedor.innerHTML = "";
+
+      propiedades.forEach(p => {
+        contenedor.innerHTML += `
+          <div class="bg-white rounded-2xl shadow overflow-hidden">
+            <img src="${p.img}" class="w-full h-48 object-cover">
+            <div class="p-4">
+              <h3 class="text-xl font-semibold">${p.titulo}</h3>
+              <p class="text-gray-600">$${p.precio}</p>
+              <p class="text-sm">${p.ciudad}</p>
+              <a href="https://wa.me/50689264739" target="_blank" class="inline-block mt-3 bg-green-500 text-white px-4 py-2 rounded">Consultar</a>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function filtrar() {
+      const ciudad = document.getElementById("ciudad").value.toLowerCase();
+      const min = parseInt(document.getElementById("min").value) || 0;
+      const max = parseInt(document.getElementById("max").value) || Infinity;
+
+      const filtrados = propiedadesData.filter(p =>
+        p.ciudad.toLowerCase().includes(ciudad) &&
+        p.precio >= min &&
+        p.precio <= max
+      );
+
+      mostrar(filtrados);
+    }
+
+    mostrar(propiedadesData);
+  </script>
+
+</body>
+</html>
